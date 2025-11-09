@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pedro - Flamengo</title>
+
+  <style>
+    /* Reset simples */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Corpo da página */
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #0b1020 0%, #10243a 100%); /* cor de fundo do site */
+      color: #f4f7fb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    /* Container principal com duas colunas */
+    .card {
+      width: 100%;
+      max-width: 1000px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex; /* aqui usamos flex para dividir em 2 */
+      box-shadow: 0 10px 30px rgba(2,8,23,0.6);
+    }
+
+    /* Lado esquerdo: título + texto */
+    .left {
+      flex: 1; /* ocupa metade (ou mais se necessário) */
+      padding: 36px;
+      display: block; /* exemplo de display block */
+    }
+
+    h1 {
+      font-size: 2.2rem; /* tamanho do título */
+      color: #ffcb05; /* cor diferente para destaque (amarelo do Flamengo) */
+      text-align: left; /* alinhamento do título */
+      margin-bottom: 12px;
+      letter-spacing: 0.6px;
+    }
+
+    p.lead {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #e6eef8;
+      margin-bottom: 18px;
+      text-align: justify; /* alinhamento do texto */
+    }
+
+    /* pequenos detalhes/infos */
+    .info {
+      display: flex; /* exemplo de display flex para listar itens */
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      background: rgba(255,255,255,0.04);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    /* Lado direito: imagem */
+    .right {
+      width: 420px; /* tamanho fixo da coluna de imagem */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding: 20px;
+    }
+
+    .right img {
+      display: block; /* imagem em display block */
+      width: 100%; /* altera o tamanho da imagem */
+      height: auto;
+      max-height: 420px; /* limita a altura */
+      object-fit: cover; /* mantém proporção e preenche */
+      border-radius: 10px;
+      border: 3px solid rgba(255,203,5,0.12);
+      box-shadow: 0 6px 18px rgba(2,8,23,0.6);
+      transition: transform .3s ease;
+    }
+
+    .right img:hover {
+      transform: scale(1.03);
+    }
+
+    /* Responsividade: em telas pequenas, a página fica em coluna (stack) */
+    @media (max-width: 760px) {
+      .card { flex-direction: column; }
+      .right { width: 100%; padding: 14px; }
+      h1 { text-align: center; }
+      .left { padding: 20px; }
+      .right img { max-height: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- Lado esquerdo: título e texto -->
+    <div class="left">
+      <h1>Pedro — Flamengo</h1>
+
+      <p class="lead">
+        Pedro Guilherme Abreu dos Santos (conhecido como Pedro) é atacante do Clube de Regatas do Flamengo.
+        Reconhecido por sua finalização, posicionamento e presença de área, Pedro já marcou gols importantes pelo clube
+        em competições nacionais e internacionais.
+      </p>
+
+      <div class="info">
+        <div class="chip">Posição: Atacante</div>
+        <div class="chip">Clube: Flamengo</div>
+        <div class="chip">Nacionalidade: Brasil</div>
+      </div>
+
+      <p style="margin-top:18px; font-size:0.95rem; color:#d7e6fb;">
+       Pedro Guilherme Abreu dos Santos, o Pedro do Flamengo, é um dos principais atacantes do futebol brasileiro. Desde 2020 no clube, já marcou cerca de 150 gols e conquistou títulos como o Campeonato Brasileiro (2020) e a Libertadores (2022), além de Copas e Cariocas. Fora de campo, Pedro é conhecido por ser educado, gentil e cristão, sempre demonstrando humildade e fé em suas atitudes e entrevistas.
+
+      </p>
+    </div>
+
+    <!-- Lado direito: imagem -->
+    <div class="right">
+      <!-- Substitua "images/pedro.jpg" pela sua imagem local ou por uma URL pública -->
+      <img src="img/thumbnail-dur-3636.jpg" alt="Pedro - Flamengo">
+    </div>
+  </div>
+
+  <script>
+    // Pequeno script só pra deixar a página um pouco interativa (não obrigatório).
+    // Exemplo: se a imagem não carregar, mostra um aviso no console.
+    const img = document.querySelector('.right img');
+    img.addEventListener('error', () => {
+      console.warn('Imagem não encontrada. Troque o src por images/pedro.jpg ou por uma URL válida.');
+      img.alt = 'Imagem do Pedro não encontrada - substitua o arquivo images/pedro.jpg';
+    });
+  </script>
+</body>
+</html>
